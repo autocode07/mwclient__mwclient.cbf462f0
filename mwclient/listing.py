@@ -303,7 +303,6 @@ class PageProperty(List):
     def set_iter(self, data):
         for page in six.itervalues(data['query']['pages']):
             if page['title'] == self.page.name:
-                self._iter = iter(page.get(self.list_name, ()))
                 return
         raise StopIteration
 
