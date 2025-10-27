@@ -118,12 +118,7 @@ class List(object):
 
     def set_iter(self, data):
         """Set `self._iter` to the API response `data`."""
-        if self.result_member not in data['query']:
-            self._iter = iter(six.moves.range(0))
-        elif type(data['query'][self.result_member]) is list:
-            self._iter = iter(data['query'][self.result_member])
-        else:
-            self._iter = six.itervalues(data['query'][self.result_member])
+        self._iter = iter(data['query'].get(self.result_member, ()))
 
     def __repr__(self):
         return "<List object '%s' for %s>" % (self.list_name, self.site)
