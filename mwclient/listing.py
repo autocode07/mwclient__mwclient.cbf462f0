@@ -311,10 +311,12 @@ class PageProperty(List):
 class PagePropertyGenerator(GeneratorList):
 
     def __init__(self, page, prop, prefix, *args, **kwargs):
+        """TODO: Implement this function"""
         super(PagePropertyGenerator, self).__init__(page.site, prop, prefix,
-                                                    titles=page.name,
-                                                    *args, **kwargs)
+                                                   titles=page.name,
+                                                   *args, **kwargs)
         self.page = page
+        self.generator = 'prop'
 
 
 class RevisionsIterator(PageProperty):
